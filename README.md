@@ -31,6 +31,21 @@ operating system's certificates; see
 version output alone is not an installation health check. Help does not validate
 workspace authentication or agent runtime behavior.
 
+### Upgrade
+
+To upgrade an existing install to the latest version from GitHub, run either:
+
+```bash
+ug upgrade
+# or
+uv tool upgrade unity-gateway
+ug --version
+```
+
+`ug upgrade` reinstalls the package from GitHub with uv, uses the same TLS settings as
+`ug` itself, and leaves the existing install unchanged if the upgrade fails. It also
+migrates an install still named `ucode` (see below).
+
 ### Migrating from ucode
 
 Reinstall under the new distribution name:
